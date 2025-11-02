@@ -1,0 +1,136 @@
+/* 🧊 Background with subtle animation */
+.game-wrapper {
+  height: 100vh;
+  background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+  background-size: 200% 200%;
+  animation: gradientMove 6s ease infinite;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* 🕹️ Card container */
+.game-card {
+  width: 90%;
+  max-width: 500px;
+  background: rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 20px;
+  color: #fff;
+  animation: fadeIn 0.7s ease-in-out;
+}
+
+/* Question text */
+.question-text {
+  font-weight: 600;
+  font-size: 1.3rem;
+  letter-spacing: 0.5px;
+}
+
+/* 🧩 Choice buttons */
+.choice-btn {
+  border: 2px solid #00e5ff;
+  background: transparent;
+  color: #00e5ff;
+  font-weight: 600;
+  border-radius: 12px;
+  transition: all 0.3s ease;
+}
+
+.choice-btn:hover {
+  background: #00e5ff;
+  color: #000;
+  transform: scale(1.05);
+  box-shadow: 0 0 15px #00e5ffb2;
+}
+
+/* 🌡️ Progress bar */
+.progress {
+  height: 12px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.2);
+  box-shadow: inset 0 0 6px rgba(0, 0, 0, 0.4);
+}
+
+.progress-bar {
+  transition: width 0.4s ease;
+  border-radius: 10px;
+}
+
+/* ❤️ Health badge */
+.health-badge {
+  background: linear-gradient(90deg, #00e5ff, #00bfa5);
+  color: #000;
+  font-weight: 600;
+  border-radius: 12px;
+}
+
+/* 🔁 Restart button */
+.restart-btn {
+  border: 1px solid #ccc;
+  color: #fff;
+  font-weight: 500;
+  border-radius: 12px;
+  transition: 0.3s;
+}
+
+.restart-btn:hover {
+  background: rgba(255, 255, 255, 0.15);
+  transform: scale(1.05);
+}
+
+/* 🎯 Result block */
+.result-block {
+  padding: 30px 10px;
+  text-align: center;
+}
+
+.result-title {
+  font-size: 1.5rem;
+  font-weight: bold;
+}
+
+.result-text {
+  font-size: 1.1rem;
+  opacity: 0.9;
+}
+
+/* ▶️ Play again button */
+.play-again-btn {
+  background: linear-gradient(90deg, #00e5ff, #00bfa5);
+  color: #000;
+  border-radius: 12px;
+  font-weight: 600;
+  border: none;
+  transition: 0.3s;
+}
+
+.play-again-btn:hover {
+  transform: scale(1.07);
+  box-shadow: 0 0 15px #00e5ff;
+}
+
+/* 🌈 Animations */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes gradientMove {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}

@@ -1,0 +1,58 @@
+<div class="game-wrapper d-flex justify-content-center align-items-center">
+  <div class="game-card text-center p-4 rounded-4 shadow-lg">
+
+    <!-- 🧠 Game Active -->
+    <div *ngIf="!showResult; else resultBlock" class="fade-in">
+      <h3 class="mb-4 question-text">
+        🌀 {{ questions[questionIndex].text }}
+      </h3>
+
+      <!-- Choices -->
+      <div *ngFor="let choice of questions[questionIndex].choices" class="mb-3">
+        <button class="btn choice-btn w-100 py-2" (click)="choose(choice)">
+          {{ choice.text }}
+        </button>
+      </div>
+
+      <!-- Health Bar -->
+      <div class="progress my-4">
+        <div
+          class="progress-bar"
+          role="progressbar"
+          [style.width.%]="health"
+          [style.backgroundColor]="
+            health > 60 ? '#3dfd89' : health > 30 ? '#ffb74d' : '#ff5252'
+          "
+        ></div>
+      </div>
+
+      <!-- HP and Restart -->
+      <div class="d-flex justify-content-center align-items-center gap-3 mt-3">
+        <span
+          class="badge bg-dark text-light fs-6 px-3 py-2 health-badge"
+        >
+          ❤️ {{ health }} HP
+        </span>
+        <button class="btn btn-outline-light restart-btn" (click)="restart()">
+          🔁 Restart
+        </button>
+      </div>
+    </div>
+
+    <!-- 🎯 Game Over / Result -->
+    <ng-template #resultBlock>
+      <div class="result-block fade-in">
+        <h3 class="mb-3 result-title">
+          {{ health > 50 ? '🎉 You Survived the Maze!' : '💀 Game Over!' }}
+        </h3>
+        <p class="result-text mb-4">
+          Your final health: <strong>{{ health }}</strong>
+        </p>
+        <button class="btn play-again-btn px-4 py-2" (click)="restart()">
+          ▶️ Play Again
+        </button>
+      </div>
+    </ng-template>
+
+  </div>
+</div>
